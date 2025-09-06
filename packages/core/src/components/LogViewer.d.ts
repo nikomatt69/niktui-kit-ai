@@ -31,3 +31,4 @@ export declare class LogViewer implements Component<Widgets.BoxElement> {
     scrollToBottom(): void;
     static create(props: LogViewerProps): LogViewer;
 }
+//# sourceMappingURL=LogViewer.d.ts.map

@@ -19,3 +19,4 @@ export declare class Text implements Component<Widgets.BoxElement> {
     setText(text: string): void;
     static create(props: TextProps): Text;
 }
+//# sourceMappingURL=Text.d.ts.map

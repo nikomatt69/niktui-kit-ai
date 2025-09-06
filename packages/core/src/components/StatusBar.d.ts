@@ -53,3 +53,4 @@ export declare class StatusBar implements Component<Widgets.BoxElement> {
         icon: string;
     })[]): StatusBar;
 }
+//# sourceMappingURL=StatusBar.d.ts.map

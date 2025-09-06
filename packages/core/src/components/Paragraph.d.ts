@@ -33,3 +33,4 @@ export declare class Paragraph implements Component<Widgets.BoxElement> {
     getLineCount(): number;
     static create(props: ParagraphProps): Paragraph;
 }
+//# sourceMappingURL=Paragraph.d.ts.map

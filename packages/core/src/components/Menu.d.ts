@@ -37,3 +37,4 @@ export declare class Menu implements Component<Widgets.ListElement> {
     clearItems(): void;
     static create(props: MenuProps): Menu;
 }
+//# sourceMappingURL=Menu.d.ts.map

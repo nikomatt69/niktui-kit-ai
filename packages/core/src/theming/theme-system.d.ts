@@ -324,3 +324,4 @@ export declare function createComponentStyles<T extends keyof ComponentThemeConf
         y: number;
     };
 };
+//# sourceMappingURL=theme-system.d.ts.map

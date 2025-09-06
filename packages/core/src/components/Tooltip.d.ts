@@ -54,3 +54,4 @@ export declare class Tooltip implements Component<Widgets.BoxElement> {
     static simple(text: string, target: Widgets.BlessedElement): Tooltip;
     static positioned(text: string, target: Widgets.BlessedElement, position: 'top' | 'bottom' | 'left' | 'right'): Tooltip;
 }
+//# sourceMappingURL=Tooltip.d.ts.map

@@ -70,3 +70,4 @@ export declare const variants: {
     getComponentTokens: typeof getComponentTokens;
     mergeComponentStyles: typeof mergeComponentStyles;
 };
+//# sourceMappingURL=variants.d.ts.map

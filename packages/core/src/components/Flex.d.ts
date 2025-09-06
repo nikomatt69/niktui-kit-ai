@@ -33,3 +33,4 @@ export declare class Flex implements Component<Widgets.BoxElement> {
     reflow(): void;
     static create(props: FlexProps): Flex;
 }
+//# sourceMappingURL=Flex.d.ts.map

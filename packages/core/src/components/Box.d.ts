@@ -17,3 +17,4 @@ export declare class Box implements Component<Widgets.BoxElement> {
     setContent(content: string): void;
     static create(props: BoxProps): Box;
 }
+//# sourceMappingURL=Box.d.ts.map

@@ -79,3 +79,4 @@ export declare const colorPalettes: {
         glow: string;
     };
 };
+//# sourceMappingURL=theme.d.ts.map

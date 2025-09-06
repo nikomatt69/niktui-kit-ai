@@ -13383,3 +13383,4 @@ export type ZodMenuProps = z.infer<typeof MenuSchema>;
 export type ZodDividerProps = z.infer<typeof DividerSchema>;
 export type ZodCardProps = z.infer<typeof CardSchema>;
 export type ZodPanelProps = z.infer<typeof PanelSchema>;
+//# sourceMappingURL=component-schemas.d.ts.map

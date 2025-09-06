@@ -24,3 +24,4 @@ export declare class Checkbox implements Component<Widgets.CheckboxElement> {
     isChecked(): boolean;
     static create(props: CheckboxProps): Checkbox;
 }
+//# sourceMappingURL=Checkbox.d.ts.map

@@ -70,3 +70,4 @@ export declare class Card implements Component<Widgets.BoxElement> {
         scrollInterval?: number;
     }): Card[];
 }
+//# sourceMappingURL=Card.d.ts.map

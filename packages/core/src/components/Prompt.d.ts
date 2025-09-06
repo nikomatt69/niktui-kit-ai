@@ -40,3 +40,4 @@ export declare class Prompt implements Component<Widgets.BoxElement> {
     static text(message: string, onSubmit: (value: string) => void): Prompt;
     static confirm(message: string, onConfirm: () => void, onCancel?: () => void): Prompt;
 }
+//# sourceMappingURL=Prompt.d.ts.map

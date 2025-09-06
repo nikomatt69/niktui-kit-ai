@@ -27,3 +27,4 @@ export declare class Collapsible implements Component<Widgets.BoxElement> {
     isOpen(): boolean;
     static create(props: CollapsibleProps): Collapsible;
 }
+//# sourceMappingURL=Collapsible.d.ts.map

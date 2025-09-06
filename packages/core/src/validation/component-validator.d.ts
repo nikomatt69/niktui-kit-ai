@@ -32,3 +32,4 @@ export declare const validateComponentStrict: <T extends keyof typeof ComponentS
 export declare const validateWithSuggestions: <T extends keyof typeof ComponentSchemas>(componentName: T, props: any) => ValidationResult & {
     suggestions: string[];
 };
+//# sourceMappingURL=component-validator.d.ts.map

@@ -83,3 +83,4 @@ export declare function createCompoundComponent<T extends Widgets.BlessedElement
     alignment?: "start" | "center" | "end";
     distribution?: "start" | "center" | "end" | "space-between" | "space-around";
 }): Component<T>[];
+//# sourceMappingURL=BaseComponent.d.ts.map

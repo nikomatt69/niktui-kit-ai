@@ -23,3 +23,4 @@ export declare class TextInput implements Component<Widgets.TextboxElement> {
     setValue(value: string): void;
     focus(): void;
 }
+//# sourceMappingURL=TextInput.d.ts.map

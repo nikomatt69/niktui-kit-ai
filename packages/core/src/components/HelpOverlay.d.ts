@@ -28,3 +28,4 @@ export declare class HelpOverlay implements Component<Widgets.BoxElement> {
     close(): void;
     static create(props: HelpOverlayProps): HelpOverlay;
 }
+//# sourceMappingURL=HelpOverlay.d.ts.map

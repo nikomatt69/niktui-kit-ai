@@ -74,3 +74,4 @@ export declare class Tree implements Component<Widgets.ListElement> {
     static simple(data: TreeNode[], onSelect?: (path: string[]) => void): Tree;
     static expandable(data: TreeNode[], onSelect?: (path: string[]) => void): Tree;
 }
+//# sourceMappingURL=Tree.d.ts.map

@@ -34,3 +34,4 @@ export declare class Panel implements Component<Widgets.BoxElement> {
     setCollapsible(collapsible: boolean): void;
     static create(props: PanelProps): Panel;
 }
+//# sourceMappingURL=Panel.d.ts.map

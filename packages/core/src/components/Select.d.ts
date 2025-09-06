@@ -52,3 +52,4 @@ export declare class Select implements Component<Widgets.ListElement> {
     static simple(options: string[], onSelect?: (index: number, value: string) => void): Select;
     static searchable(options: string[], onSelect?: (index: number, value: string) => void): Select;
 }
+//# sourceMappingURL=Select.d.ts.map

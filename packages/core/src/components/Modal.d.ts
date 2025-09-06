@@ -33,3 +33,4 @@ export declare class Modal implements Component<Widgets.BoxElement> {
     removeKeyHandler(key: string | string[]): void;
     static create(props: ModalProps): Modal;
 }
+//# sourceMappingURL=Modal.d.ts.map

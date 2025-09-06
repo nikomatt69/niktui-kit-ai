@@ -60,3 +60,4 @@ export declare class Stepper implements Component<Widgets.BoxElement> {
     static simple(steps: string[]): Stepper;
     static horizontal(steps: Step[]): Stepper;
 }
+//# sourceMappingURL=Stepper.d.ts.map

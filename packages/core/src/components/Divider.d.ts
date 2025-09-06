@@ -24,3 +24,4 @@ export declare class Divider implements Component<Widgets.BoxElement> {
     setChar(char: string): void;
     static create(props: DividerProps): Divider;
 }
+//# sourceMappingURL=Divider.d.ts.map

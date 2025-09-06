@@ -43,3 +43,4 @@ export declare class Toast implements Component<Widgets.BoxElement> {
     static error(text: string, durationMs?: number): Toast;
     static persistent(text: string, type?: 'info' | 'success' | 'warning' | 'error'): Toast;
 }
+//# sourceMappingURL=Toast.d.ts.map

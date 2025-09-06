@@ -55,3 +55,4 @@ export declare function mountScreen(blessed: typeof import('blessed')): {
     screen: Widgets.Screen;
     render: () => void;
 };
+//# sourceMappingURL=useTerminal.d.ts.map

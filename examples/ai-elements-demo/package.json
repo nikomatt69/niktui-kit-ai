@@ -1,0 +1,26 @@
+{
+  "name": "ai-elements-demo",
+  "version": "1.0.0",
+  "description": "Demo application showcasing AI Elements components for terminal UI",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "start:tsx": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@tui-kit-ai/ai-elements": "^0.1.7",
+    "@tui-kit-ai/core": "^0.1.0",
+    "@tui-kit-ai/ai": "^0.1.0",
+    "blessed": "^0.1.81",
+    "ai": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "@types/blessed": "^0.1.25",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.17.0"
+  }
+}
