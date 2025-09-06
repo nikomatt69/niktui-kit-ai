@@ -46,3 +46,4 @@ export declare class SearchBox implements Component<Widgets.TextboxElement> {
     static simple(placeholder?: string, onSearch?: (value: string) => void): SearchBox;
     static withIcon(icon: string, placeholder?: string, onSearch?: (value: string) => void): SearchBox;
 }
+//# sourceMappingURL=SearchBox.d.ts.map

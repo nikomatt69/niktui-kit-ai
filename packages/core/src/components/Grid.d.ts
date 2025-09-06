@@ -32,3 +32,4 @@ export declare class Grid implements Component<Widgets.BoxElement> {
     reflow(): void;
     static create(props: GridProps): Grid;
 }
+//# sourceMappingURL=Grid.d.ts.map

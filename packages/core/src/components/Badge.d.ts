@@ -19,3 +19,4 @@ export declare class Badge implements Component<Widgets.BoxElement> {
     setBadgeVariant(variant: BadgeProps['variant'] extends string ? BadgeProps['variant'] : any): void;
     static create(props: BadgeProps): Badge;
 }
+//# sourceMappingURL=Badge.d.ts.map

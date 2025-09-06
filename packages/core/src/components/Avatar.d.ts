@@ -19,3 +19,4 @@ export declare class Avatar implements Component<Widgets.BoxElement> {
     setAvatarSize(size: "sm" | "md" | "lg"): void;
     static create(props: AvatarProps): Avatar;
 }
+//# sourceMappingURL=Avatar.d.ts.map

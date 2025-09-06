@@ -1,9 +1,9 @@
 # @cadcamfun/tui-ai-sdk
 
-Pacchetto unico che raggruppa Core, AI, Agents, Providers, Chat‑TUI e CLI in un solo SDK.
+Pacchetto unico che raggruppa Core, AI, Agents, Providers, Chat‑TUI, AI Elements e CLI in un solo SDK.
 
 - Node: >= 18 (richiesto per `fetch` e streaming)
-- Import modulari tramite subpath exports: `@cadcamfun/tui-ai-sdk/core`, `@cadcamfun/tui-ai-sdk/ai`, `@cadcamfun/tui-ai-sdk/agents`, `@cadcamfun/tui-ai-sdk/providers`, `@cadcamfun/tui-ai-sdk/chat-tui`
+- Import modulari tramite subpath exports: `@cadcamfun/tui-ai-sdk/core`, `@cadcamfun/tui-ai-sdk/ai`, `@cadcamfun/tui-ai-sdk/agents`, `@cadcamfun/tui-ai-sdk/providers`, `@cadcamfun/tui-ai-sdk/chat-tui`, `@cadcamfun/tui-ai-sdk/ai-elements`
 - CLI inclusa: eseguibile come `tui`
 
 ## Installazione
@@ -69,6 +69,29 @@ import { ChatLayout, MessageList, PromptEditor } from '@cadcamfun/tui-ai-sdk/ai'
 // oppure componenti dedicati da '@cadcamfun/tui-ai-sdk/chat-tui' se presenti
 ```
 
+### AI Elements (componenti terminal per AI)
+```ts
+import { 
+  Conversation, 
+  Message, 
+  PromptInput, 
+  Actions, 
+  CodeBlock, 
+  Loader,
+  Reasoning,
+  Sources,
+  Task,
+  Tool
+} from '@cadcamfun/tui-ai-sdk/ai-elements';
+
+// Componenti terminal equivalenti a ai-sdk.dev/elements
+const conversation = new Conversation({
+  parent: screen,
+  messages: [],
+  onMessage: (msg) => console.log('New message:', msg)
+});
+```
+
 ### CLI
 - Esecuzione: `npx @cadcamfun/tui-ai-sdk tui`
 - Installazione globale: `npm i -g @cadcamfun/tui-ai-sdk` quindi `tui`
@@ -97,6 +120,7 @@ for await (const chunk of textStream) process.stdout.write(chunk);
 - `@cadcamfun/tui-ai-sdk/providers`: OpenAIProvider, AnthropicProvider, OllamaProvider
 - `@cadcamfun/tui-ai-sdk/agents`: BaseAgent, AgentManager, TodoAgent
 - `@cadcamfun/tui-ai-sdk/chat-tui`: componenti/chat preconfezionati (se applicabile)
+- `@cadcamfun/tui-ai-sdk/ai-elements`: componenti terminal equivalenti a ai-sdk.dev/elements
 - `@cadcamfun/tui-ai-sdk/cli`: accesso programmatico all’entry della CLI
 
 ## Requisiti

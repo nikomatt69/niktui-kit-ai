@@ -363,3 +363,4 @@ export type ComponentElement<T> = T extends ComponentConstructor<any, infer E> ?
 export type PolymorphicProps<T extends BlessedWidgetType> = BaseComponentProps & {
     readonly as?: T;
 } & (T extends keyof BlessedElementMap ? {} : {});
+//# sourceMappingURL=core-types.d.ts.map

@@ -40,3 +40,4 @@ export declare function defineConfig(config: TuiConfig): TuiConfig;
  * Default TUI configuration
  */
 export declare const defaultConfig: TuiConfig;
+//# sourceMappingURL=tui-config.d.ts.map

@@ -43,3 +43,4 @@ export declare class RadioGroup implements Component<Widgets.RadioSetElement> {
     getOptionCount(): number;
     static create(props: RadioGroupProps): RadioGroup;
 }
+//# sourceMappingURL=RadioGroup.d.ts.map

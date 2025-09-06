@@ -67,3 +67,4 @@ export declare class Table implements Component<Widgets.TableElement> {
     static simple(headers: string[], rows: (string | number)[][]): Table;
     static sortable(headers: string[], rows: (string | number)[][], onSort?: (column: number, direction: 'asc' | 'desc') => void): Table;
 }
+//# sourceMappingURL=Table.d.ts.map

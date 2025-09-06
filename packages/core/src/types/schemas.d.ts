@@ -8537,3 +8537,4 @@ export type GetComponentProps<T extends ComponentSchemaName> = z.infer<typeof Ba
  * Utility function for schema validation with proper typing
  */
 export declare function validateComponentProps<T extends ComponentSchemaName>(schemaName: T, props: unknown): SchemaValidationResult<GetComponentProps<T>>;
+//# sourceMappingURL=schemas.d.ts.map

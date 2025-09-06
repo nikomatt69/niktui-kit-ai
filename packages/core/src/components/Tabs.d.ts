@@ -62,3 +62,4 @@ export declare class Tabs implements Component<Widgets.BoxElement> {
     }[], onChange?: (id: string) => void): Tabs;
     static horizontal(tabs: Tab[], onChange?: (id: string) => void): Tabs;
 }
+//# sourceMappingURL=Tabs.d.ts.map

@@ -46,3 +46,4 @@ export declare class ProgressList implements Component<Widgets.BoxElement> {
     setItemHeight(height: number): void;
     static create(props: ProgressListProps): ProgressList;
 }
+//# sourceMappingURL=ProgressList.d.ts.map

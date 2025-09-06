@@ -21,3 +21,4 @@ export declare class Spinner implements Component<Widgets.BoxElement> {
     stop(): void;
     static create(props: SpinnerProps): Spinner;
 }
+//# sourceMappingURL=Spinner.d.ts.map

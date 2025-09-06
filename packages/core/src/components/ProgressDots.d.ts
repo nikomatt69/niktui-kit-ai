@@ -42,3 +42,4 @@ export declare class ProgressDots implements Component<Widgets.BoxElement> {
     static fast(text?: string): ProgressDots;
     static slow(text?: string): ProgressDots;
 }
+//# sourceMappingURL=ProgressDots.d.ts.map

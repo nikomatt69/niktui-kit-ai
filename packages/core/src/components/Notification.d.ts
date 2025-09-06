@@ -38,3 +38,4 @@ export declare class Notification implements Component<Widgets.BoxElement> {
     static warning(message: string, title?: string): Notification;
     static error(message: string, title?: string): Notification;
 }
+//# sourceMappingURL=Notification.d.ts.map

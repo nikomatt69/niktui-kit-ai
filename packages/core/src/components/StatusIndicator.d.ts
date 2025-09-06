@@ -20,3 +20,4 @@ export declare class StatusIndicator implements Component<Widgets.BoxElement> {
     private render;
     static create(props: StatusIndicatorProps): StatusIndicator;
 }
+//# sourceMappingURL=StatusIndicator.d.ts.map

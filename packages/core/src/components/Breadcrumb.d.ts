@@ -28,3 +28,4 @@ export declare class Breadcrumb implements Component<Widgets.BoxElement> {
     clear(): void;
     static create(props: BreadcrumbProps): Breadcrumb;
 }
+//# sourceMappingURL=Breadcrumb.d.ts.map

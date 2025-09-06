@@ -55,3 +55,4 @@ export declare class Scrollable implements Component<Widgets.BoxElement> {
     static logViewer(content?: string): Scrollable;
     static textViewer(content?: string): Scrollable;
 }
+//# sourceMappingURL=Scrollable.d.ts.map

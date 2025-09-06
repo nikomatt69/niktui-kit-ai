@@ -20,3 +20,4 @@ export declare class Heading implements Component<Widgets.BoxElement> {
     setLevel(level: 1 | 2 | 3): void;
     static create(props: HeadingProps): Heading;
 }
+//# sourceMappingURL=Heading.d.ts.map

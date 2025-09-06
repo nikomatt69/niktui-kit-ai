@@ -47,3 +47,4 @@ export declare class Button implements Component<Widgets.ButtonElement> {
         spacing?: number;
     }): Button[];
 }
+//# sourceMappingURL=Button.d.ts.map

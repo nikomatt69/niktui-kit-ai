@@ -36,3 +36,4 @@ export declare class KeyHint implements Component<Widgets.BoxElement> {
     setShowBrackets(show: boolean): void;
     static create(props: KeyHintProps): KeyHint;
 }
+//# sourceMappingURL=KeyHint.d.ts.map

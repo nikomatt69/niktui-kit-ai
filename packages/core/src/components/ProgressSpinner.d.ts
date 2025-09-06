@@ -42,3 +42,4 @@ export declare class ProgressSpinner implements Component<Widgets.BoxElement> {
     static fast(text?: string): ProgressSpinner;
     static slow(text?: string): ProgressSpinner;
 }
+//# sourceMappingURL=ProgressSpinner.d.ts.map

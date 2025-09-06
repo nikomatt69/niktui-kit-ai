@@ -26,3 +26,4 @@ export declare class Gauge implements Component<any> {
     getValue(): number;
     static create(props: GaugeProps): Gauge;
 }
+//# sourceMappingURL=Gauge.d.ts.map

@@ -18,3 +18,4 @@ export declare class ProgressBar implements Component<any> {
     setValue(value: number): void;
     static create(props: ProgressBarProps): ProgressBar;
 }
+//# sourceMappingURL=ProgressBar.d.ts.map

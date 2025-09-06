@@ -38,3 +38,4 @@ export declare class MultiSelect implements Component<Widgets.ListElement> {
     getSelectionCount(): number;
     static create(props: MultiSelectProps): MultiSelect;
 }
+//# sourceMappingURL=MultiSelect.d.ts.map
