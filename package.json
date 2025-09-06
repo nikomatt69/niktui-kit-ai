@@ -11,8 +11,8 @@
     "build": "npm run build:packages",
     "build:sdk": "npm run build:packages && npm run -w @cadcamfun/tui-ai-sdk build",
     "validate:tsc": "npm run validate:tsc:packages && npm run validate:tsc:examples",
-    "validate:tsc:packages": "tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/ai/tsconfig.json && tsc --noEmit -p packages/agents/tsconfig.json && tsc --noEmit -p packages/providers/tsconfig.json && tsc --noEmit -p packages/cli/tsconfig.json && tsc --noEmit -p packages/chat-tui/tsconfig.json",
-    "validate:tsc:examples": "tsc --noEmit -p examples/chat-cli/tsconfig.json && tsc --noEmit -p examples/core-gallery/tsconfig.json",
+    "validate:tsc:packages": "tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/ai/tsconfig.json && tsc --noEmit -p packages/agents/tsconfig.json && tsc --noEmit -p packages/providers/tsconfig.json && tsc --noEmit -p packages/cli/tsconfig.json && tsc --noEmit -p packages/chat-tui/tsconfig.json && tsc --noEmit -p packages/ai-elements/tsconfig.json",
+    "validate:tsc:examples": "tsc --noEmit -p examples/chat-cli/tsconfig.json && tsc --noEmit -p examples/core-gallery/tsconfig.json && tsc --noEmit -p examples/ai-elements-demo/tsconfig.json",
     "clean": "npm run clean:packages && npm run clean:examples",
     "test": "npm run test:packages",
     "dev": "echo 'Run dev from examples/*'",
@@ -30,7 +30,7 @@
     "tsx:core-gallery": "npm run -w examples/core-gallery start:tsx",
     "tsx:ai-chat-app": "npm run -w examples/ai-chat-app start:tsx",
     "tsx:ai-elements-demo": "npm run -w examples/ai-elements-demo start:tsx",
-    "test:packages": "npm run test -w @tui-kit-ai/core -w @tui-kit-ai/ai -w @tui-kit-ai/agents -w @tui-kit-ai/providers -w @tui-kit-ai/cli -w @tui-kit-ai/chat-tui"
+    "test:packages": "npm run test -w @tui-kit-ai/core -w @tui-kit-ai/ai -w @tui-kit-ai/agents -w @tui-kit-ai/providers -w @tui-kit-ai/cli -w @tui-kit-ai/chat-tui -w @tui-kit-ai/ai-elements"
   },
   "devDependencies": {
     "@types/node": "^24.3.1",
