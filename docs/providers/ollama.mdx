@@ -1,0 +1,29 @@
+---
+title: 'Ollama Provider'
+description: 'Local models via Ollama with streaming support'
+---
+
+## Environment
+
+Set `OLLAMA_BASE_URL` (default `http://localhost:11434`). Ensure the model is pulled in Ollama.
+
+## Usage
+
+```ts
+import { AIService } from '@cadcamfun/tui-ai-sdk/ai';
+import { OllamaProvider } from '@cadcamfun/tui-ai-sdk/providers';
+
+const ai = new AIService({
+  provider: new OllamaProvider(process.env.OLLAMA_BASE_URL, 'llama3'),
+});
+
+for await (const token of await ai.streamText('Local LLM hello')) {
+  process.stdout.write(token);
+}
+```
+
+## Tips
+
+- Verify `ollama serve` is running.
+- Use smaller models for faster responses.
+

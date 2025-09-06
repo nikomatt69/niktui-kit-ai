@@ -1,0 +1,79 @@
+---
+title: 'Chat Components'
+description: 'Pre-built TUI chat components for AI conversations'
+---
+
+## Chat UI Overview
+
+The `@tui-kit-ai/ai` package includes composable chat UI pieces:
+
+- ChatContainer: all-in-one chat box with history, input, status
+- MessageList: virtualized list for long histories
+- MessageBubble: styled single message renderer
+- StreamingText: ergonomic streaming text appender
+- ToolOutput / ToolProgress / ToolSelector: tool usage UI
+- PromptEditor: snippet‑aware prompt input
+- ChatLayout: batteries‑included chat layout + history
+
+## Quick Start: ChatContainer
+
+```ts
+import { useTerminal } from '@tui-kit-ai/core';
+import { AIService, ChatContainer } from '@tui-kit-ai/ai';
+
+const { screen } = useTerminal();
+
+const ai = new AIService({ provider: 'openai', apiKey: process.env.OPENAI_API_KEY, model: 'gpt-4o-mini' });
+
+const chat = new ChatContainer({
+  parent: screen,
+  messages: [{ role: 'system', content: 'You are helpful.' }],
+  ai,
+});
+
+screen.append(chat.root);
+screen.render();
+```
+
+### Keyboard
+
+- Enter: send • Esc: clear • Ctrl+C: abort stream • Ctrl+R: retry
+
+## StreamingText
+
+```ts
+import { StreamingText } from '@tui-kit-ai/ai';
+
+const streamView = new StreamingText({ parent: screen });
+
+const { textStream } = await ai.streamCompletion([
+  { role: 'user', content: 'Write a haiku about shells.' },
+]);
+
+for await (const chunk of textStream) {
+  streamView.append(chunk);
+}
+```
+
+## Message Components
+
+```ts
+import { MessageList, MessageBubble } from '@tui-kit-ai/ai';
+
+const list = new MessageList({ parent: screen });
+
+list.push(<MessageBubble role="user" content="Hello!" />);
+list.push(<MessageBubble role="assistant" content="Hi there 👋" />);
+```
+
+## Tool UI
+
+```ts
+import { ToolOutput, ToolProgress, ToolSelector } from '@tui-kit-ai/ai';
+
+new ToolSelector({ parent: screen, tools: ['search', 'summarize'] });
+const progress = new ToolProgress({ parent: screen });
+progress.start('search');
+new ToolOutput({ parent: screen, content: 'Results will appear here...' });
+```
+

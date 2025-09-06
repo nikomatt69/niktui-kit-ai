@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component Preview</title>
+    <!-- Tailwind CSS v3 (for preview-only styling utilities) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background: #0b0e14; color: #e6e1cf; }
+      .wrap { padding: 16px; max-width: 980px; margin: 0 auto; }
+      .title { font-weight: 700; font-size: 16px; margin: 0 0 12px; color: #7aa2f7; }
+      .terminal { background: #0f131a; border: 1px solid #1f2430; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+      .term-top { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0c1118; border-bottom: 1px solid #1f2430; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; }
+      .dot.red { background: #ff5f56; }
+      .dot.yellow { background: #ffbd2e; }
+      .dot.green { background: #27c93f; }
+      .term-body { padding: 14px; font-size: 13px; line-height: 1.6; min-height: 180px; }
+      .cmd { color: #a6accd; }
+      .hl { color: #7fe7c4; }
+      code { background: #0b0e14; padding: 2px 6px; border-radius: 4px; border: 1px solid #1f2430; }
+      .note { margin-top: 12px; color: #a6accd; opacity: .9; }
+      a { color: #7aa2f7; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      /* Faux blessed-like UI bits for demo */
+      .row { display: flex; align-items: center; gap: 1ch; }
+      .btn { border: 1px solid #2c3443; background: #0b0f16; color: #e6e1cf; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
+      .btn.primary { border-color: #14b8a6; color: #0b0e14; background: #14b8a6; }
+      .btn.destructive { border-color: #ef4444; color: #0b0e14; background: #ef4444; }
+      .btn[disabled] { opacity: .6; cursor: not-allowed; }
+      .input { border: 1px solid #2c3443; background: #0b0f16; color: #e6e1cf; padding: 2px 6px; border-radius: 4px; min-width: 220px; outline: none; }
+      .group { border: 1px solid #2c3443; padding: 8px; border-radius: 6px; margin-bottom: 8px; }
+      .label { color: #7aa2f7; margin-bottom: 6px; }
+      .bar { width: 100%; height: 8px; background: #111520; border: 1px solid #2c3443; border-radius: 4px; overflow: hidden; }
+      .bar > div { height: 100%; background: linear-gradient(90deg, #14b8a6, #22d3ee); width: 0%; transition: width .12s linear; }
+      .status { display: flex; gap: 2ch; color: #a6accd; opacity: .9; border-top: 1px solid #1f2430; padding-top: 8px; margin-top: 8px; }
+      .search { display: flex; align-items: center; gap: 6px; }
+      .kbd { color: #a6accd; background: #0b0e14; border: 1px solid #1f2430; padding: 0 4px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 class="title" id="title">Component Preview</h1>
+      <div class="terminal">
+        <div class="term-top">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <div class="term-body" id="body"></div>
+      </div>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      let name = params.get('name');
+      if (!name && document.referrer) {
+        try {
+          const ref = new URL(document.referrer);
+          const segs = ref.pathname.split('/').filter(Boolean);
+          const last = segs[segs.length - 1] || 'component';
+          name = last.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        } catch {}
+      }
+      if (!name) name = 'Component';
+      document.getElementById('title').textContent = `${name} • Preview`;
+      document.getElementById('comp').textContent = name;
+
+      const el = (tag, props={}, children=[]) => {
+        const n = document.createElement(tag);
+        Object.entries(props).forEach(([k,v]) => {
+          if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else if (k in n) n[k] = v; else n.setAttribute(k, v);
+        });
+        children.forEach(c => n.appendChild(c));
+        return n;
+      };
+
+      const body = document.getElementById('body');
+
+      const demos = {
+        'Button': () => {
+          const info = el('div', { class: 'label', text: 'Press buttons (simulated blessed style)' });
+          const row = el('div', { class: 'row' });
+          const out = el('div', { style: 'margin-top:8px;color:#a6accd;' });
+          const mk = (text, cls, on) => {
+            const b = el('button', { class: 'btn ' + (cls||''), text });
+            b.addEventListener('click', () => { out.textContent = `Pressed: ${text}`; on && on(b); });
+            return b;
+          };
+          const run = mk('Run', 'primary');
+          const del = mk('Delete', 'destructive');
+          row.append(run, del, mk('Default'));
+          body.append(info, row, out);
+        },
+        'Text Input': () => {
+          const g = el('div', { class: 'group' });
+          g.append(el('div', { class: 'label', text: 'Type and press Enter' }));
+          const r = el('div', { class: 'row' });
+          r.append(el('span', { class: 'cmd', text: '>' }));
+          const i = el('input', { class: 'input', placeholder: 'Your text...' });
+          const o = el('div', { style: 'margin-top:8px;color:#a6accd;' });
+          i.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { o.textContent = 'Submitted: ' + (i.value||''); i.value=''; }
+          });
+          r.append(i); g.append(r, o); body.append(g);
+          i.focus();
+        },
+        'Spinner': () => {
+          const g = el('div', { class: 'group' });
+          const s = el('span', { text: '⠋' });
+          const t = ['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏']; let idx=0;
+          const id = setInterval(()=>{ idx=(idx+1)%t.length; s.textContent=t[idx]; }, 80);
+          g.append(el('div', { class:'label', text:'Loading...' }), el('div', { class:'row' }, [s, el('span', { text:'Streaming tokens...' })]));
+          body.append(g);
+          window.addEventListener('unload', ()=>clearInterval(id));
+        },
+        'Progress Bar': () => {
+          const g = el('div', { class: 'group' });
+          g.append(el('div', { class: 'label', text: 'Task progress' }));
+          const bar = el('div', { class: 'bar' }, [el('div')]);
+          const o = el('div', { style: 'margin-top:8px;color:#a6accd;' });
+          g.append(bar, o); body.append(g);
+          let v=0; const id=setInterval(()=>{ v=(v+4)%104; bar.firstChild.style.width = Math.min(v,100) + '%'; o.textContent = Math.min(v,100) + '%'; }, 120);
+          window.addEventListener('unload', ()=>clearInterval(id));
+        },
+        'Status Bar': () => {
+          const s = el('div', { class: 'status' });
+          s.append(el('span', { text: 'Ln 10, Col 4' }), el('span', { text: 'UTF-8' }), el('span', { text:'Spaces: 2' }), el('span', { text:'Terminal: 80x24' }));
+          body.append(s);
+        },
+        'Search Box': () => {
+          const g = el('div', { class: 'group' });
+          g.append(el('div', { class: 'label', text: 'Search' }));
+          const r = el('div', { class: 'search' });
+          r.append(el('span', { text:'🔍' }));
+          const i = el('input', { class: 'input', placeholder: 'Search...' });
+          const o = el('div', { style: 'margin-top:8px;color:#a6accd;' });
+          i.addEventListener('keydown', e => { if (e.key==='Enter') o.textContent='Search: '+(i.value||''); });
+          r.append(i, el('span', { class:'kbd', text:'Enter' })); g.append(r, o); body.append(g);
+        },
+        'Prompt': () => {
+          const g = el('div', { class: 'group' });
+          g.append(el('div', { class: 'label', text: 'Prompt' }));
+          const i = el('input', { class: 'input', placeholder: 'Type and press Enter...' });
+          const o = el('div', { style: 'margin-top:8px;color:#a6accd;' });
+          i.addEventListener('keydown', e => { if (e.key==='Enter'){ o.textContent='Value: '+(i.value||''); i.value=''; }});
+          g.append(i, o); body.append(g); i.focus();
+        },
+        'Checkbox': () => {
+          const g = el('div', { class: 'group' });
+          g.append(el('div', { class: 'label', text: 'Options' }));
+          const mk = (label) => {
+            const r = el('div', { class: 'row' });
+            const box = el('input', { type:'checkbox' });
+            const t = el('span', { text: label, style:'margin-left:6px;' });
+            r.append(box, t); return r;
+          };
+          g.append(mk('Enable logs'), mk('Show status bar'), mk('Autosave'));
+          body.append(g);
+        },
+        'Tabs': () => {
+          const r = el('div', { class:'row' });
+          const mk = (name, active) => el('span', { class: 'btn'+(active?' primary':''), text: name });
+          r.append(mk('Overview', true), mk('Props'), mk('Examples'));
+          body.append(r);
+        },
+        'Toast': () => {
+          const g = el('div', { class:'group' });
+          const btn = el('button', { class:'btn primary', text:'Show Toast' });
+          const area = el('div', { style:'position:relative; height:60px; margin-top:8px;' });
+          btn.addEventListener('click', () => {
+            const t = el('div', { style:'position:absolute; right:8px; bottom:8px; padding:8px 10px; background:#0b0f16; border:1px solid #2c3443; border-radius:6px; color:#e6e1cf;' , text:'Saved successfully'});
+            area.append(t); setTimeout(()=>t.remove(), 1400);
+          });
+          g.append(btn, area); body.append(g);
+        },
+        'Modal': () => {
+          const g = el('div', { class:'group' });
+          const btn = el('button', { class:'btn', text:'Open Modal' });
+          btn.addEventListener('click', () => {
+            const overlay = el('div', { style:'position:fixed; inset:0; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center;' });
+            const m = el('div', { style:'background:#0b0f16; border:1px solid #2c3443; border-radius:8px; padding:12px; min-width:240px;' });
+            m.append(el('div', { class:'label', text:'Modal Title' }), el('div', { text:'This is a modal.' }), el('button', { class:'btn primary', text:'Close' }));
+            m.lastChild.addEventListener('click', ()=>overlay.remove());
+            overlay.append(m); document.body.append(overlay);
+            setTimeout(()=>overlay.remove(), 3000);
+          });
+          g.append(btn); body.append(g);
+        },
+        'Table': () => {
+          const g = el('div', { class:'group' });
+          g.append(el('div', { class:'label', text:'Processes' }));
+          const pre = el('pre', { style:'margin:0; color:#a6accd;' });
+          pre.textContent = 'PID   NAME        CPU\n' +
+                           '1234  tui-app     12%\n' +
+                           '5678  worker      4%';
+          g.append(pre); body.append(g);
+        },
+        'Badge': () => {
+          const r = el('div', { class:'row' });
+          const mk = (t, bg) => el('span', { style:`padding:2px 6px;border-radius:999px;background:${bg};color:#0b0e14;`, text:t });
+          r.append(mk('Info','#22d3ee'), mk('Success','#22c55e'), mk('Warn','#f59e0b'));
+          body.append(r);
+        },
+        'Card': () => {
+          const c = el('div', { style:'border:1px solid #2c3443;border-radius:8px;padding:10px;' });
+          c.append(el('div', { class:'label', text:'Card Title' }), el('div', { text:'Card content with description.' }));
+          body.append(c);
+        },
+        'Breadcrumb': () => {
+          const r = el('div', { class:'row' });
+          r.append(el('span',{ text:'Home'}), el('span',{ text:'>'}), el('span',{ text:'Components'}), el('span',{ text:'>'}), el('span',{ text:'Button'}));
+          body.append(r);
+        },
+        'Status Indicator': () => {
+          const r = el('div', { class:'row' });
+          const dot = (c)=> el('span', { style:`display:inline-block;width:8px;height:8px;border-radius:50%;background:${c}`});
+          r.append(dot('#22c55e'), el('span',{ text:'Online'}), dot('#f59e0b'), el('span',{ text:'Degraded'}), dot('#ef4444'), el('span',{ text:'Down'}));
+          body.append(r);
+        },
+        'Progress Dots': () => {
+          const r = el('div', { class:'row' });
+          const dots = ['.', '..', '...', '....']; let i=0; const s = el('span', { text:dots[0] });
+          r.append(el('span',{ text:'Loading'}), s); body.append(r);
+          const id=setInterval(()=>{ i=(i+1)%dots.length; s.textContent=dots[i]; }, 200); window.addEventListener('unload', ()=>clearInterval(id));
+        },
+        'Stepper': () => {
+          const r = el('div', { class:'row' });
+          const steps=['Setup','Build','Done']; let i=0;
+          const s=el('span',{ text:`[1/3] ${steps[i]}`}); r.append(s); body.append(r);
+          const id=setInterval(()=>{ i=(i+1)%steps.length; s.textContent=`[${i+1}/3] ${steps[i]}`; }, 1000); window.addEventListener('unload', ()=>clearInterval(id));
+        }
+      };
+
+      function showFallback() {
+        body.innerHTML = '';
+        body.append(
+          el('div', { text: 'Interactive terminal preview runs locally.' }),
+          el('div', { class: 'cmd' }, [el('span', { text: '$ ' }), el('span', { class: 'hl', text: 'npm run tsx:core-gallery' })]),
+          el('div', {}, [el('span', { text:'Then navigate to the ' }), el('code', { id:'comp', text: name }), el('span', { text:' section in the gallery.' })]),
+          el('div', { class: 'note' }, [el('span', { text: 'Tip: You can also run ' }), el('code', { text: 'npm run start:core-gallery' }), el('span', { text:' to build and run the compiled gallery.' })])
+        );
+      }
+
+      const key = name;
+      if (demos[key]) {
+        try { demos[key](); } catch { showFallback(); }
+      } else {
+        // Map common slugs to demo keys
+        const map = {
+          'Textinput':'Text Input', 'Text Input':'Text Input',
+          'Progressbar':'Progress Bar', 'Progress Bar':'Progress Bar',
+          'Statusbar':'Status Bar', 'Status Bar':'Status Bar',
+          'Searchbox':'Search Box', 'Search Box':'Search Box',
+          'Statusindicator':'Status Indicator', 'Status Indicator':'Status Indicator',
+          'Progressdots':'Progress Dots', 'Progress Dots':'Progress Dots'
+        };
+        const k = map[key] || (key.includes('Button') ? 'Button' : key);
+        if (demos[k]) { try { demos[k](); } catch { showFallback(); } }
+        else { showFallback(); }
+      }
+    </script>
+  </body>
+  </html>

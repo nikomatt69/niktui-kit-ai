@@ -1,0 +1,70 @@
+---
+title: 'Text'
+description: 'Basic text display with markup and alignment.'
+---
+
+## Overview
+
+Render static or formatted text.
+
+## Import
+
+```ts
+import { Text } from '@tui-kit-ai/core';
+```
+
+## Usage
+
+```ts
+new Text({ parent: screen, content: 'Hello', align: 'center' });
+```
+
+## Live Preview
+
+<Snippet file="previews/text.mdx" />
+
+## Run Locally
+
+`npm run tsx:core-gallery`
+
+## Props
+
+- content: string — Text content to render.
+- align?: 'left' | 'center' | 'right' — Alignment hint.
+- wrap?: boolean — Wrap hint (formatting-based).
+
+## Methods
+
+- setText(text).
+
+## Installation
+
+```bash
+npm i @tui-kit-ai/core
+```
+
+## Import
+
+```ts
+import { Text } from '@tui-kit-ai/core';
+```
+
+## Quick Start
+
+```ts
+new Text({ parent: screen, top: 1, left: 2, content: 'Welcome' });
+```
+
+## Production Examples
+
+<CodeGroup>
+
+```typescript
+new Text({ parent: screen, top: 2, left: 2, width: 30, content: 'Hello', align: 'center' });
+```
+
+</CodeGroup>
+
+## Best Practices
+
+- Usa Paragraph per testo lungo; Text per brevi etichette/valori.

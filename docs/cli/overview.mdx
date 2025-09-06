@@ -1,0 +1,46 @@
+---
+title: 'CLI Overview'
+description: 'Command-line tools for scaffolding, adding components, presets, and upgrades'
+---
+
+## Installation
+
+Install via the SDK (recommended):
+
+```bash
+npx @cadcamfun/tui-ai-sdk tui --help
+```
+
+Or install the CLI globally:
+
+```bash
+npm i -g @cadcamfun/tui-ai-sdk
+tui --help
+```
+
+## Quick Start
+
+```bash
+# Initialize a new project (interactive)
+tui init
+
+# Add components (interactive or explicit)
+tui add button text input
+
+# Apply a preset
+tui preset add minimal
+
+# Upgrade components to latest definitions
+tui upgrade
+```
+
+## Commands
+
+- init: scaffolds config and starter files.
+- add: adds components to an existing project.
+- preset: lists/applies curated presets.
+- update: updates components (alias: upgrade).
+- generate: legacy generator (use init/preset instead).
+
+See also: cli/commands
+

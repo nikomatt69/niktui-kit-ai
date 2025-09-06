@@ -1,0 +1,124 @@
+---
+title: 'Button'
+description: 'Clickable action button with variants and loading states.'
+---
+
+## Overview
+
+Triggers actions and commands with keyboard and mouse support.
+
+## Installation
+
+```bash
+npm i @tui-kit-ai/core
+```
+
+## Import
+
+```ts
+import { Button } from '@tui-kit-ai/core';
+```
+
+## Quick Start
+
+```ts
+new Button({ parent: screen, text: 'Primary', variant: 'primary', onClick: () => console.log('clicked') });
+```
+
+## Live Preview
+
+<Snippet file="previews/button.mdx" />
+
+## Run Locally
+
+`npm run tsx:core-gallery`
+
+## Production Examples
+
+<CodeGroup>
+
+```typescript
+import blessed from 'blessed';
+import { Button } from '@tui-kit-ai/core';
+const screen = blessed.screen({ smartCSR: true, title: 'Button Demo' });
+screen.key(['q','C-c'], () => process.exit(0));
+
+new Button({ parent: screen, top: 1, left: 2, text: 'Default' });
+new Button({ parent: screen, top: 1, left: 14, text: 'Primary', variant: 'primary' });
+new Button({ parent: screen, top: 1, left: 28, text: 'Danger', variant: 'destructive' });
+new Button({ parent: screen, top: 3, left: 2, text: 'XS', size: 'xs' });
+new Button({ parent: screen, top: 3, left: 12, text: 'SM', size: 'sm' });
+new Button({ parent: screen, top: 3, left: 22, text: 'LG', size: 'lg' });
+screen.render();
+```
+
+```typescript
+const run = new Button({ parent: screen, top: 5, left: 2, text: 'Run', variant: 'primary' });
+run.setLoading(true, 'Processing...');
+setTimeout(() => run.setLoading(false), 1200);
+
+const del = new Button({ parent: screen, top: 5, left: 18, text: 'Delete', variant: 'destructive', disabled: true });
+```
+
+```typescript
+new Button({ parent: screen, top: 7, left: 2, text: 'Next', icon: '→', iconPosition: 'right' });
+new Button({ parent: screen, top: 9, left: 2, text: 'Submit', fullWidth: true, variant: 'success' });
+```
+
+</CodeGroup>
+
+## Props
+
+- text: string — Button label content.
+- onClick?: () => void — Invoked on press.
+- disabled?: boolean — Renders disabled state and ignores presses.
+- loading?: boolean — Shows loading text; disables interactions.
+- loadingText?: string — Custom text when loading is true.
+- icon?: string — Optional icon/glyph to render with text.
+- iconPosition?: 'left' | 'right' — Icon placement relative to text.
+- fullWidth?: boolean — Expands to 100% width of parent.
+- blessedProps?: `Partial<Widgets.ButtonOptions>` — Blessed overrides.
+- BaseProps: inherits position, size, variant, tone, padding, borderStyle, label, keys, mouse, etc.
+
+## Methods
+
+- setVariant(variant): updates visual variant tokens.
+- setSize(size): applies size tokens and dimensions.
+- setState(state): visual state: default | hover | focus | active | disabled | loading.
+- setText(text): updates label content.
+- setLoading(loading, loadingText?): toggles loading indicator.
+- setDisabled(disabled): enables/disables the button.
+- setIcon(icon, position?): sets icon and optional side.
+- update(props): partial props update with re-render.
+- getConfig(): returns current variant/size/state/fullWidth.
+- static create(props), static createGroup(buttons, `{direction, spacing}`).
+
+## Keyboard
+
+- press: triggered by Enter/Space when focused (blessed default).
+- Focus navigation via Tab/Shift+Tab if focusable.
+
+## Theming
+
+- Supports BaseProps variant, size, tone and theme overrides.
+- Honors borderStyle and style overrides via blessedProps.style.
+
+## Variants & Sizes Reference
+
+- Variants: default, destructive, outline, secondary, ghost, link, success, warning, info, primary.
+- Sizes: xs, sm, md, lg, xl.
+- States: default, hover, focus, active, disabled, loading.
+
+## Testing
+
+```ts
+const btn = new Button({ parent: screen, text: 'Save' });
+btn.setDisabled(true);
+expect(btn.getConfig().variant).toBeDefined();
+btn.setText('Save All');
+```
+
+## Best Practices
+
+- Keep labels concise; prefer icons only when universally understood.
+- Use `fullWidth` for forms and primary actions on narrow layouts.

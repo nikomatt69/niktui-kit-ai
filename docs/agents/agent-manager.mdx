@@ -1,0 +1,30 @@
+---
+title: 'Agent Manager'
+description: 'Register, start, and orchestrate multiple agents'
+---
+
+## Overview
+
+`AgentManager` coordinates agent lifecycles and offers a simple registry.
+
+```ts
+import { AgentManager } from '@tui-kit-ai/agents';
+import { TodoAgent } from '@tui-kit-ai/agents';
+
+const manager = new AgentManager();
+
+const todos = new TodoAgent({ name: 'todos' });
+manager.registerAgent(todos);
+
+await manager.startAllAgents();
+// ... use agents ...
+await manager.stopAllAgents();
+```
+
+## API
+
+- registerAgent(agent), unregisterAgent(name)
+- startAllAgents(), stopAllAgents()
+- getAgent(name), getAllAgents(), getStartedAgents()
+- Events: `agentRegistered`, `agentUnregistered`, `allAgentsStarted`, `allAgentsStopped`
+

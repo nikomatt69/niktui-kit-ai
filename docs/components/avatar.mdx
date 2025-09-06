@@ -1,0 +1,97 @@
+---
+title: 'Avatar'
+description: 'Avatar component for displaying user initials or images in terminal UIs.'
+---
+
+## Overview
+
+The Avatar component renders a compact identity element (initials or glyph) useful for user lists and headers.
+
+## Installation
+
+```bash
+npm i @tui-kit-ai/core
+```
+
+## Import
+
+```ts
+import { Avatar } from '@tui-kit-ai/core';
+```
+
+## Quick Start
+
+```ts
+new Avatar({ parent: screen, initials: 'NE' });
+```
+
+## Live Preview
+
+<Snippet file="previews/avatar.mdx" />
+
+## Run Locally
+
+- Quick preview: `npm run tsx:core-gallery`
+- Built preview: `npm run start:core-gallery`
+
+## Production Examples
+
+<CodeGroup>
+
+```typescript
+import blessed from 'blessed';
+import { Avatar } from '@tui-kit-ai/core';
+
+const screen = blessed.screen({ smartCSR: true, title: 'Avatar Demo' });
+const avatar = new Avatar({ parent: screen, top: 1, left: 2, initials: 'NE' });
+screen.key(['q','C-c'], () => process.exit(0));
+screen.render();
+```
+
+```typescript
+new Avatar({ parent: screen, top: 1, left: 2, initials: 'NE', size: 'sm' });
+new Avatar({ parent: screen, top: 1, left: 10, initials: 'NE', size: 'md' });
+new Avatar({ parent: screen, top: 1, left: 20, initials: 'NE', size: 'lg' });
+```
+
+```typescript
+import { darkTheme } from '@tui-kit-ai/core';
+new Avatar({ parent: screen, top: 1, left: 2, initials: 'AI', theme: darkTheme, variant: 'primary' });
+```
+
+</CodeGroup>
+
+## Props
+
+- initials: string — Text shown inside the avatar.
+- size?: 'sm' | 'md' | 'lg' — Predefined size, controls width/height.
+- BaseProps: variant, size, tone, borderStyle, label, position, padding.
+
+## Methods
+
+- setInitials(text): updates content.
+- setAvatarSize(size): applies sm/md/lg dimensions.
+- setVariant/setSize/setState/update: from Base component.
+
+## Keyboard & Accessibility
+
+- Focusable when parent container manages focus; navigation via Tab/Shift+Tab.
+- No interactive behavior by default (read-only visual element).
+
+## Theming
+
+- Honors global theme and BaseProps variant/tone for consistent brand styling.
+
+## Testing
+
+```ts
+// Mount and assert dimensions
+const a = new Avatar({ parent: screen, initials: 'QA', size: 'sm' });
+expect(a.el.width).toBe(3);
+expect(a.el.height).toBe(2);
+```
+
+## Best Practices
+
+- Keep initials to 2–3 chars per terminal width constraints.
+- Use size mapping (sm/md/lg) for consistent layout across views.

@@ -1,0 +1,46 @@
+---
+title: 'Custom Agents'
+description: 'Design patterns and examples for building domain-specific agents'
+---
+
+## Patterns
+
+- Model tasks as discriminated unions for type safety
+- Emit domain events for UI integration and orchestration
+- Keep I/O async and cancellable; manage timers via BaseAgent helpers
+- Inject services (e.g., AIService) via constructor
+
+## Example: AnalysisAgent
+
+```ts
+import { BaseAgent } from '@tui-kit-ai/agents';
+import { AIService } from '@tui-kit-ai/ai';
+
+type AnalyzeTask = { type: 'analyze'; data: { text: string } };
+type Tasks = AnalyzeTask; // extend as needed
+
+class AnalysisAgent extends BaseAgent {
+  constructor(private ai: AIService) {
+    super({ name: 'analysis', description: 'Text analysis agent' });
+  }
+
+  async handleTask(task: Tasks) {
+    if (task.type !== 'analyze') throw new Error('Unsupported');
+    const { textStream } = await this.ai.streamCompletion([
+      { role: 'system', content: 'Analyze the following text.' },
+      { role: 'user', content: task.data.text },
+    ]);
+    let out = '';
+    for await (const c of textStream) out += c;
+    this.emit('analysisComplete', out);
+    return out;
+  }
+}
+```
+
+## Testing
+
+- Unit test task handlers with injected fakes
+- Verify events emitted for success and error paths
+- Use short timeouts and deterministic IDs in tests
+

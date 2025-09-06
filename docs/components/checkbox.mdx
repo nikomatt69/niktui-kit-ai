@@ -1,0 +1,85 @@
+---
+title: 'Checkbox'
+description: 'Boolean input with checked/unchecked states.'
+---
+
+## Overview
+
+Simple boolean toggle input.
+
+## Import
+
+```ts
+import { Checkbox } from '@tui-kit-ai/core';
+```
+
+## Usage
+
+```ts
+new Checkbox({ parent: screen, label: 'Accept terms' });
+```
+
+## Live Preview
+
+<Snippet file="previews/checkbox.mdx" />
+
+## Run Locally
+
+`npm run tsx:core-gallery`
+
+## Props
+
+- text?: string — Label content.
+- checked?: boolean — Initial state.
+- onChange?: (checked: boolean) => void — Fires on toggle.
+- BaseProps: label, position, keys, mouse.
+
+## Methods
+
+- setText(text), setChecked(bool), toggle(), isChecked().
+
+## Installation
+
+```bash
+npm i @tui-kit-ai/core
+```
+
+## Import
+
+```ts
+import { Checkbox } from '@tui-kit-ai/core';
+```
+
+## Quick Start
+
+```ts
+new Checkbox({ parent: screen, label: 'I agree', checked: false, onChange: v => console.log('checked:', v) });
+```
+
+## Production Examples
+
+<CodeGroup>
+
+```typescript
+let accepted = false;
+const cb = new Checkbox({ parent: screen, top: 1, left: 2, label: 'Accept terms', checked: accepted, onChange: (v) => { accepted = v; } });
+```
+
+```typescript
+const t = new Checkbox({ parent: screen, top: 3, left: 2, label: 'Enable feature' });
+t.toggle(); // flips state
+```
+
+</CodeGroup>
+
+## Testing
+
+```ts
+const c = new Checkbox({ parent: screen, label: 'X' });
+c.setChecked(true);
+expect(c.isChecked()).toBe(true);
+```
+
+## Best Practices
+
+- Aggiungi scorciatoie da tastiera a livello di app per togglare rapidamente impostazioni comuni.

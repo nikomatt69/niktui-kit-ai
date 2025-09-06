@@ -1,0 +1,81 @@
+---
+title: "Badge"
+description: "Badge component for status labeling and small inline indicators."
+---
+
+## Overview
+
+Compact label for statuses, categories, and annotations.
+
+## Installation
+
+```bash
+npm i @tui-kit-ai/core
+```
+
+## Import
+
+```typescript
+import { Badge } from "@tui-kit-ai/core";
+```
+
+## Quick Start
+
+```typescript
+new Badge({ parent: screen, text: "New", variant: "success" });
+```
+
+## Live Preview
+
+<Snippet file="previews/badge.mdx" />
+
+## Run Locally
+
+`npm run tsx:core-gallery`
+
+## Production Examples
+
+<CodeGroup>
+
+```typescript
+new Badge({ parent: screen, top: 1, left: 2, text: "Info", variant: "info" });
+new Badge({
+  parent: screen,
+  top: 1,
+  left: 12,
+  text: "Warn",
+  variant: "warning",
+});
+new Badge({ parent: screen, top: 1, left: 22, text: "OK", variant: "success" });
+new Badge({ parent: screen, top: 1, left: 30, text: "Err", variant: "error" });
+```
+
+```typescript
+import { lightTheme } from "@tui-kit-ai/core";
+new Badge({
+  parent: screen,
+  top: 3,
+  left: 2,
+  text: "Muted",
+  variant: "muted",
+  theme: lightTheme,
+});
+```
+
+</CodeGroup>
+
+## Props
+
+- text: string — Badge label.
+- variant?: string — Visual variant per tokens (success, warning, info, etc.).
+- BaseProps: variant, size, tone, label, position.
+
+## Methods
+
+- setText(text): updates badge content.
+- setBadgeVariant(variant): applies tokenized visual variant.
+
+## Best Practices
+
+- Keep text short (≤ 10 chars) to prevent wrapping in narrow terminals.
+- Use tone/variant consistently across the app for predictable semantics.

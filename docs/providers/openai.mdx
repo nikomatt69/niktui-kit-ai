@@ -1,0 +1,37 @@
+---
+title: 'OpenAI Provider'
+description: 'Streaming and non-streaming completions via OpenAI Chat Completions'
+---
+
+## Environment
+
+Set `OPENAI_API_KEY`. Optional: `TUI_AI_TIMEOUT_MS` (ms), `TUI_AI_MAX_RETRIES`.
+
+## Usage
+
+```ts
+import { OpenAIProvider } from '@cadcamfun/tui-ai-sdk/providers';
+
+const provider = new OpenAIProvider(process.env.OPENAI_API_KEY, 'gpt-4o-mini');
+
+// Streaming
+const stream = await provider.stream([
+  { role: 'user', content: 'Write a haiku about terminals.' }
+]);
+for await (const chunk of stream) process.stdout.write(chunk);
+
+// Non-streaming
+const result = await provider.complete({
+  model: 'gpt-4o-mini',
+  messages: [{ role: 'user', content: 'Explain TUIs in 2 lines.' }],
+});
+console.log('\nResult:', 'text' in result ? result.text : '[stream]');
+```
+
+## Options
+
+- `model`: string (default `gpt-4`)
+- `baseUrl`: string (default `https://api.openai.com`)
+- `timeout`: via env `TUI_AI_TIMEOUT_MS`
+- `maxRetries`: via env `TUI_AI_MAX_RETRIES`
+

@@ -1,0 +1,29 @@
+---
+title: 'Anthropic Provider'
+description: 'Use Anthropic models via the unified ProviderClient interface'
+---
+
+## Environment
+
+Set `ANTHROPIC_API_KEY`.
+
+## Usage
+
+```ts
+import { AIService } from '@cadcamfun/tui-ai-sdk/ai';
+import { AnthropicProvider } from '@cadcamfun/tui-ai-sdk/providers';
+
+const ai = new AIService({
+  provider: new AnthropicProvider(process.env.ANTHROPIC_API_KEY, 'claude-3-haiku-20240307'),
+});
+
+for await (const token of await ai.streamText('Hello from Claude')) {
+  process.stdout.write(token);
+}
+```
+
+## Notes
+
+- Supports streaming deltas via SSE.
+- Configure timeouts/retries similarly via environment.
+

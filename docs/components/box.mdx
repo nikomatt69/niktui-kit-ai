@@ -1,0 +1,81 @@
+---
+title: 'Box'
+description: 'Fundamental container with border, label and layout options.'
+---
+
+## Overview
+
+Base container for structuring terminal layouts.
+
+## Installation
+
+```bash
+npm i @tui-kit-ai/core
+```
+
+## Import
+
+```ts
+import { Box } from '@tui-kit-ai/core';
+```
+
+## Quick Start
+
+```ts
+new Box({ parent: screen, width: 40, height: 8, borderStyle: 'line', label: ' Box ' });
+```
+
+## Live Preview
+
+<Snippet file="previews/box.mdx" />
+
+## Run Locally
+
+`npm run tsx:core-gallery`
+
+## Production Examples
+
+<CodeGroup>
+
+```typescript
+import blessed from 'blessed';
+import { Box, Text } from '@tui-kit-ai/core';
+const screen = blessed.screen({ smartCSR: true });
+const container = new Box({ parent: screen, top: 1, left: 2, width: 50, height: 12, borderStyle: 'line', label: 'Container' });
+new Text({ parent: container.el, top: 1, left: 2, content: 'Hello Box' });
+screen.key(['q','C-c'], () => process.exit(0));
+screen.render();
+```
+
+```typescript
+import { darkTheme } from '@tui-kit-ai/core';
+new Box({ parent: screen, top: 1, left: 2, width: 40, height: 8, borderStyle: 'line', theme: darkTheme, variant: 'primary' });
+```
+
+```typescript
+const panel = new Box({ parent: screen, top: 1, left: 2, height: 8, width: 40, borderStyle: 'line', label: 'Streaming' });
+panel.setContent('First token...');
+// Width is stabilized to avoid layout shifts while appending
+panel.setContent('More tokens arriving...');
+```
+
+</CodeGroup>
+
+## Props
+
+- content?: string — Optional initial content.
+- BaseProps (full layout/theming API):
+  - position: top, left, right, bottom, width, height
+  - styling: variant, tone, size, padding, borderStyle, label, style
+  - behavior: keys, mouse, scrollable, focus, disabled
+  - blessedProps: low-level overrides
+
+## Methods
+
+- setContent(text): sets content and stabilizes width to avoid layout shifts (streaming friendly).
+- setVariant/setSize/setState/update/getConfig: from Base component.
+
+## Best Practices
+
+- Prefer Box as a container; use Panel/Card for more opinionated UI.
+- Use `label` for semantic section titles; combine with `Heading` for in-content titles.

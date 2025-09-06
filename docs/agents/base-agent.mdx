@@ -1,0 +1,38 @@
+---
+title: 'BaseAgent'
+description: 'Foundation for building agents: lifecycle, events, timers'
+---
+
+## Overview
+
+`BaseAgent` provides lifecycle management and an event emitter to build autonomous components.
+
+```ts
+import { BaseAgent } from '@tui-kit-ai/agents';
+
+class MyAgent extends BaseAgent {
+  constructor() {
+    super({ name: 'my-agent', description: 'Demo agent' });
+  }
+
+  async start() {
+    await super.start();
+    // schedule work
+    this.setInterval(() => this.emit('heartbeat', Date.now()), 5000);
+  }
+
+  async stop() {
+    await super.stop();
+  }
+}
+```
+
+## API
+
+- name, description: metadata
+- start(): `Promise<void>` — idempotent start
+- stop(): `Promise<void>` — clears timers/listeners
+- started: boolean — current state
+- setTimeout(fn, ms), setInterval(fn, ms): managed timers
+- EventEmitter: `.on('started'|'stopped'|custom, handler)`
+

@@ -1,0 +1,34 @@
+---
+title: 'TodoAgent'
+description: 'Built-in task management agent with type-safe tasks'
+---
+
+## Overview
+
+`TodoAgent` demonstrates a practical agent with CRUD operations and typed tasks.
+
+```ts
+import { TodoAgent } from '@tui-kit-ai/agents';
+
+const agent = new TodoAgent({ name: 'todos' });
+await agent.start();
+
+const todo = await agent.addTask('Write docs');
+await agent.completeTask(todo.id);
+const done = await agent.removeTask(todo.id);
+```
+
+## Tasks
+
+- create: `{ type: 'create', data: { title } }`
+- update: `{ type: 'update', data: { id, patch } }`
+- delete: `{ type: 'delete', data: { id } }`
+
+## Events
+
+- `todoCreated`, `todoUpdated`, `todoDeleted`
+
+```ts
+agent.on('todoCreated', (t) => console.log('New todo:', t));
+```
+

@@ -1,0 +1,129 @@
+{
+  "name": "@cadcamfun/tui-ai-sdk",
+  "version": "0.1.7",
+  "description": "Single-package SDK bundling core, ai, agents, providers, chat-tui, and CLI",
+  "license": "MIT",
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "bin": {
+    "tui": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./all": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./core/*": "./dist/core/*",
+    "./ai": {
+      "types": "./dist/ai/index.d.ts",
+      "default": "./dist/ai/index.js"
+    },
+    "./ai/*": "./dist/ai/*",
+    "./agents": {
+      "types": "./dist/agents/index.d.ts",
+      "default": "./dist/agents/index.js"
+    },
+    "./agents/*": "./dist/agents/*",
+    "./providers": {
+      "types": "./dist/providers/index.d.ts",
+      "default": "./dist/providers/index.js"
+    },
+    "./providers/*": "./dist/providers/*",
+    "./chat-tui": {
+      "types": "./dist/chat-tui/index.d.ts",
+      "default": "./dist/chat-tui/index.js"
+    },
+    "./chat-tui/*": "./dist/chat-tui/*",
+    "./cli": {
+      "default": "./dist/cli/index.js"
+    },
+    "./cli/*": "./dist/cli/*"
+  },
+  "typesVersions": {
+    "*": {
+      "all": [
+        "dist/index.d.ts"
+      ],
+      "core": [
+        "dist/core/index.d.ts"
+      ],
+      "core/*": [
+        "dist/core/*"
+      ],
+      "ai": [
+        "dist/ai/index.d.ts"
+      ],
+      "ai/*": [
+        "dist/ai/*"
+      ],
+      "agents": [
+        "dist/agents/index.d.ts"
+      ],
+      "agents/*": [
+        "dist/agents/*"
+      ],
+      "providers": [
+        "dist/providers/index.d.ts"
+      ],
+      "providers/*": [
+        "dist/providers/*"
+      ],
+      "chat-tui": [
+        "dist/chat-tui/index.d.ts"
+      ],
+      "chat-tui/*": [
+        "dist/chat-tui/*"
+      ],
+      "cli": [
+        "dist/cli/index.d.ts"
+      ],
+      "cli/*": [
+        "dist/cli/*"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikomatt69/tui-kit-ai.git"
+  },
+  "homepage": "https://docs.tui-kit-ai.dev",
+  "bugs": {
+    "url": "https://github.com/nikomatt69/tui-kit-ai/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "clean": "node scripts/clean.js",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "ai": "^3.4.33",
+    "blessed": "^0.1.81",
+    "commander": "^11.1.0",
+    "fs-extra": "^11.2.0",
+    "chalk": "^5.3.0",
+    "ora": "^6.3.1",
+    "prompts": "^2.4.2",
+    "zod": "^3.22.4",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.0.0"
+  }
+}

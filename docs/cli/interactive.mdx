@@ -1,0 +1,77 @@
+---
+title: 'Interactive Mode'
+description: 'Use the CLI in interactive mode to browse actions and guided prompts'
+---
+
+## Overview
+
+Running `tui` with no subcommand opens the interactive menu.
+
+```
+🎯 TUI-Kit-AI Interactive CLI
+Terminal UI Components with AI Integration
+──────────────────────────────────────────
+
+? What would you like to do?
+  ▸ 🚀 Initialize new project
+    📦 Add components
+    🎨 Manage presets
+    🔄 Update components
+    🧪 View examples
+    🔧 Configuration
+    📚 Help & Documentation
+    🚪 Exit
+```
+
+## Flows
+
+### Initialize
+
+Prompts:
+- Renderer: `blessed` (recommended) or `ink`
+- Overwrite existing config? (force)
+
+### Add Components
+
+- Multi-select UI with categories (Layout, Input, Display, Feedback, AI)
+- Optionally add all components
+- Confirm overwrite of existing files
+
+### Presets
+
+- List enterprise presets or add component presets (minimal, pro, dashboard, ai)
+- For enterprise, choose preset to generate full app scaffolding
+
+### Update / Upgrade
+
+- Check-only mode (dry-run)
+- Force mode to overwrite local modifications
+
+### Examples
+
+- Lists example apps and their paths
+
+### Configuration
+
+Shows environment and configuration tips, e.g.:
+- OPENAI_API_KEY, ANTHROPIC_API_KEY, OLLAMA_BASE_URL
+- TUI_AI_TIMEOUT_MS, TUI_AI_MAX_RETRIES
+- TUI_THEME, TUI_AI_DEBUG
+
+### Help
+
+Displays command help and quick start instructions.
+
+## Global Options (non-interactive)
+
+You can pass these options to any command:
+
+```bash
+tui --provider openai --model gpt-4o-mini --debug
+```
+
+- `--provider <openai|anthropic|ollama>`
+- `--model <string>`
+- `--debug` (verbose logs)
+- `--no-color`
+

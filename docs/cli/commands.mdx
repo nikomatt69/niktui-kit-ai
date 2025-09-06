@@ -1,0 +1,58 @@
+---
+title: 'CLI Commands'
+description: 'Detailed usage for init, add, preset, update/upgrade'
+---
+
+## init
+
+```bash
+tui init
+```
+- Prompts for renderer and basic setup.
+
+## add
+
+```bash
+tui add [components...]
+tui add --all
+```
+- Adds selected components. Use `--all` to add everything.
+
+## preset
+
+```bash
+tui preset list
+tui preset add minimal
+```
+- Lists or applies presets (minimal, pro, dashboard, ai, or enterprise templates).
+
+## update / upgrade
+
+```bash
+tui update [components...] [--check] [--force]
+tui upgrade [components...] [--check] [--force]
+```
+- Checks or applies updates to local components.
+  - `--check`: only print available updates.
+  - `--force`: overwrite local modifications.
+
+## generate (legacy)
+
+## Global Options
+
+These flags can be used with any command:
+
+```bash
+tui <command> [args] \
+  --provider <openai|anthropic|ollama> \
+  --model <name> \
+  --debug \
+  --no-color
+```
+
+In interactive mode, provider/model influence examples and validations.
+
+```bash
+tui generate --type=cli --name=my-app
+```
+- Deprecated: prefer `tui init` and `tui preset`.

@@ -1,0 +1,59 @@
+---
+title: 'Streaming'
+description: 'Real-time AI streaming patterns, backpressure and aborts'
+---
+
+## Streaming Basics
+
+`AIService.streamCompletion(messages)` returns `{ textStream, abort }` where `textStream` is an async iterable of chunks.
+
+```ts
+const { textStream, abort } = await ai.streamCompletion(history);
+
+try {
+  let buf = '';
+  for await (const chunk of textStream) {
+    buf += chunk;
+    render(buf); // update UI progressively
+  }
+} catch (e) {
+  // handle error
+}
+```
+
+## Abort In‑Flight Requests
+
+```ts
+const result = await ai.streamCompletion(messages);
+setTimeout(() => result.abort(), 2000); // cancel after 2s
+```
+
+## Backpressure
+
+The service buffers and coalesces chunks internally to avoid overwhelming the UI. You can still apply your own batching (e.g., flush every sentence or every 50–100 chars).
+
+```ts
+let buffer = '';
+for await (const chunk of textStream) {
+  buffer += chunk;
+  const done = /[.!?…)]\s$/.test(buffer) || buffer.length >= 80;
+  if (done) {
+    append(buffer);
+    buffer = '';
+  }
+}
+if (buffer) append(buffer);
+```
+
+## Token Budget Guardrails
+
+`AIService` truncates context to a rough token budget (configurable via `maxTokens`):
+
+```ts
+const ai = new AIService({ provider: 'openai', apiKey, model: 'gpt-4o-mini', maxTokens: 4000 });
+```
+
+## Debugging
+
+Set `TUI_AI_DEBUG=1` to log retries and provider resolution details.
+

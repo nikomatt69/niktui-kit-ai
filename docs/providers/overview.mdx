@@ -1,0 +1,36 @@
+---
+title: 'Providers Overview'
+description: 'Using AI providers with the SDK: OpenAI, Anthropic, Ollama'
+---
+
+## Install
+
+```bash
+npm i @cadcamfun/tui-ai-sdk
+```
+
+## Configure
+
+Set environment variables as needed:
+
+- OpenAI: `OPENAI_API_KEY`
+- Anthropic: `ANTHROPIC_API_KEY`
+- Ollama: `OLLAMA_BASE_URL` (default http://localhost:11434)
+
+## Basic Usage
+
+```ts
+import { AIService } from '@cadcamfun/tui-ai-sdk/ai';
+import { OpenAIProvider } from '@cadcamfun/tui-ai-sdk/providers';
+
+const ai = new AIService({
+  provider: new OpenAIProvider(process.env.OPENAI_API_KEY, 'gpt-4o-mini'),
+});
+
+for await (const token of await ai.streamText('Hello')) {
+  process.stdout.write(token);
+}
+```
+
+See provider-specific pages for options.
+

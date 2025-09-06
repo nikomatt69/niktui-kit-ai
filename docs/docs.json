@@ -1,0 +1,266 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "linden",
+  "name": "TUI-Kit-AI",
+  "colors": {
+    "primary": "#000fff",
+    "light": "#14B8dd",
+    "dark": "#000fff"
+  },
+  "logo": {
+    "light": "./images/icon.png",
+    "dark": "./images/icon.png"
+  },
+  "favicon": "./images/icon.png",
+  "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "anchor": "GitHub Repository",
+          "icon": "github",
+          "href": "https://github.com/nikomatt69/tui-kit-ai"
+        },
+        {
+          "anchor": "NPM Package",
+          "icon": "box",
+          "href": "https://www.npmjs.com/package/@cadcamfun/tui-ai-sdk"
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Getting Started",
+            "pages": [
+              "getting-started/overview",
+              "getting-started/installation",
+              "getting-started/first-app",
+              "getting-started/architecture"
+            ]
+          },
+          {
+            "group": "Core Components",
+            "pages": [
+              "components/overview",
+              "components/layout",
+              "components/input",
+              "components/display",
+              "components/feedback",
+              "components/navigation",
+              "components/containers"
+            ]
+          },
+          {
+            "group": "Components A–Z",
+            "pages": [
+              "components/a-z",
+              "components/avatar",
+              "components/badge",
+              "components/box",
+              "components/breadcrumb",
+              "components/button",
+              "components/card",
+              "components/checkbox",
+              "components/collapsible",
+              "components/divider",
+              "components/flex",
+              "components/gauge",
+              "components/grid",
+              "components/heading",
+              "components/helpoverlay",
+              "components/keyhint",
+              "components/logviewer",
+              "components/menu",
+              "components/modal",
+              "components/multiselect",
+              "components/notification",
+              "components/panel",
+              "components/paragraph",
+              "components/progressbar",
+              "components/progressdots",
+              "components/progresslist",
+              "components/progressspinner",
+              "components/prompt",
+              "components/radiogroup",
+              "components/scrollable",
+              "components/searchbox",
+              "components/select",
+              "components/spinner",
+              "components/statusbar",
+              "components/statusindicator",
+              "components/stepper",
+              "components/table",
+              "components/tabs",
+              "components/text",
+              "components/textinput",
+              "components/toast",
+              "components/tooltip",
+              "components/tree"
+            ]
+          },
+          {
+            "group": "Component Previews",
+            "pages": [
+              "components/previews/avatar",
+              "components/previews/badge",
+              "components/previews/box",
+              "components/previews/breadcrumb",
+              "components/previews/button",
+              "components/previews/card",
+              "components/previews/checkbox",
+              "components/previews/collapsible",
+              "components/previews/divider",
+              "components/previews/flex",
+              "components/previews/gauge",
+              "components/previews/grid",
+              "components/previews/heading",
+              "components/previews/helpoverlay",
+              "components/previews/keyhint",
+              "components/previews/logviewer",
+              "components/previews/menu",
+              "components/previews/modal",
+              "components/previews/multiselect",
+              "components/previews/notification",
+              "components/previews/panel",
+              "components/previews/paragraph",
+              "components/previews/progressbar",
+              "components/previews/progressdots",
+              "components/previews/progresslist",
+              "components/previews/progressspinner",
+              "components/previews/prompt",
+              "components/previews/radiogroup",
+              "components/previews/scrollable",
+              "components/previews/searchbox",
+              "components/previews/select",
+              "components/previews/spinner",
+              "components/previews/statusbar",
+              "components/previews/statusindicator",
+              "components/previews/stepper",
+              "components/previews/table",
+              "components/previews/tabs",
+              "components/previews/text",
+              "components/previews/textinput",
+              "components/previews/toast",
+              "components/previews/tooltip",
+              "components/previews/tree"
+            ]
+          },
+          {
+            "group": "AI Integration",
+            "pages": [
+              "ai/overview",
+              "ai/chat-components",
+              "ai/streaming",
+              "ai/providers"
+            ]
+          },
+          {
+            "group": "CLI",
+            "pages": [
+              "cli/overview",
+              "cli/interactive",
+              "cli/commands"
+            ]
+          },
+          {
+            "group": "Providers",
+            "pages": [
+              "providers/overview",
+              "providers/openai",
+              "providers/anthropic",
+              "providers/ollama"
+            ]
+          },
+          {
+            "group": "Agent System",
+            "pages": [
+              "agents/introduction",
+              "agents/base-agent",
+              "agents/todo-agent",
+              "agents/custom-agents",
+              "agents/agent-manager"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API Reference",
+            "pages": [
+              "api-reference/introduction"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "mdx": {
+      "server": "https://api.tui-kit-ai.dev",
+      "auth": {
+        "method": "bearer"
+      }
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": false
+  },
+  "background": {
+    "image": "/background.png"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/nikomatt69/tui-kit-ai"
+      },
+      {
+        "label": "NPM",
+        "href": "https://www.npmjs.com/package/@cadcamfun/tui-ai-sdk"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "https://docs.tui-kit-ai.dev/quickstart"
+    }
+  },
+  "search": {
+    "prompt": "Search TUI-Kit-AI docs..."
+  },
+  "seo": {
+    "metatags": {
+      "title": "TUI-Kit-AI - Terminal UI Library for AI Applications",
+      "description": "A comprehensive Terminal User Interface (TUI) component library for building AI-powered CLI applications and agents. Built with TypeScript, designed for modern AI copilots.",
+      "og:title": "TUI-Kit-AI Documentation",
+      "og:description": "Build powerful AI-driven terminal applications with TUI-Kit-AI's comprehensive component library and agent system.",
+      "twitter:card": "summary_large_image"
+    },
+    "indexing": "navigable"
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/nikomatt69/tui-kit-ai",
+      "discord": "https://discord.gg/tui-kit-ai",
+      "twitter": "https://twitter.com/tuikitai"
+    }
+  },
+  "integrations": {
+    "gtm": {
+      "tagId": "GTM-XXXXXXX"
+    }
+  }
+}

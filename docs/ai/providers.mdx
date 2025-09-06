@@ -1,0 +1,172 @@
+---
+title: 'AI Providers'
+description: 'Configure and use OpenAI, Anthropic, Ollama, and custom providers with AIService'
+---
+
+## Providers Overview
+
+TUI‑Kit‑AI ships a unified `AIService` that talks to multiple providers via `@tui-kit-ai/providers`.
+
+<CardGroup cols={2}>
+  <Card title="OpenAI" icon="sparkles" href="#openai">GPT‑4, GPT‑3.5 via Chat Completions</Card>
+  <Card title="Anthropic" icon="bot" href="#anthropic">Claude 3.x via Messages API</Card>
+  <Card title="Ollama" icon="cpu" href="#ollama">Local models via Ollama HTTP API</Card>
+  <Card title="Custom" icon="wrench" href="#custom-providers">Bring your own provider</Card>
+</CardGroup>
+
+## Quick Start
+
+```ts
+import { AIService } from '@tui-kit-ai/ai';
+
+const ai = new AIService({
+  provider: 'openai',
+  apiKey: process.env.OPENAI_API_KEY,
+  model: 'gpt-4',
+});
+
+const { textStream, abort } = await ai.streamCompletion([
+  { role: 'system', content: 'You are a helpful assistant.' },
+  { role: 'user', content: 'Explain streaming in one paragraph.' },
+]);
+
+let out = '';
+for await (const chunk of textStream) {
+  out += chunk;
+  // update UI incrementally
+}
+```
+
+### Environment variables
+
+- `OPENAI_API_KEY`: for OpenAI
+- `ANTHROPIC_API_KEY`: for Anthropic
+- `TUI_AI_TIMEOUT_MS`, `TUI_AI_MAX_RETRIES` (optional): request tuning
+
+---
+
+## OpenAI
+
+Supports Chat Completions SSE with robust retry and timeouts.
+
+```ts
+import { AIService } from '@tui-kit-ai/ai';
+
+const ai = new AIService({
+  provider: 'openai',
+  apiKey: process.env.OPENAI_API_KEY,
+  model: 'gpt-4o-mini',
+  // baseUrl: 'https://api.openai.com' // optional override
+});
+```
+
+- Streams via SSE, parsing `choices[0].delta.content`.
+- Retries transient errors (429/5xx) with exponential backoff and jitter.
+
+---
+
+## Anthropic
+
+Integrates the Claude Messages API with streaming.
+
+```ts
+const ai = new AIService({
+  provider: 'anthropic',
+  apiKey: process.env.ANTHROPIC_API_KEY,
+  model: 'claude-3-sonnet-20240229',
+  // baseUrl: 'https://api.anthropic.com' // optional override
+});
+```
+
+- Emits streamed deltas from the Messages SSE feed.
+- Handles retries and timeouts similar to OpenAI.
+
+---
+
+## Ollama
+
+Use local models through the Ollama HTTP API.
+
+```ts
+const ai = new AIService({
+  provider: 'ollama',
+  baseUrl: 'http://localhost:11434',
+  model: 'llama3',
+});
+```
+
+- Streams via NDJSON (`/api/chat`).
+- No API key required; ensure the model is pulled locally.
+
+---
+
+## File Handling
+
+Many apps need to reference files or images. A simple pattern is to describe the file context in the message history and pass small text snippets directly. For larger inputs, summarize or chunk content first.
+
+```ts
+// Example: lightweight file summary injection
+import fs from 'node:fs/promises';
+
+const content = await fs.readFile('README.md', 'utf8');
+const summary = content.slice(0, 2000); // simple guardrail
+
+const { textStream } = await ai.streamCompletion([
+  { role: 'system', content: 'You are an assistant analyzing repository files.' },
+  { role: 'user', content: 'Summarize the attached file and highlight key points.' },
+  { role: 'user', content: `File: README.md\n---\n${summary}\n---` },
+]);
+```
+
+If your workflow needs binary uploads (e.g., images) use provider‑specific APIs in a custom provider (see below) and feed back extracted text to `AIService`.
+
+---
+
+## Provider Switching
+
+```ts
+const configs = {
+  openai: { provider: 'openai', apiKey: process.env.OPENAI_API_KEY!, model: 'gpt-4o-mini' },
+  anthropic: { provider: 'anthropic', apiKey: process.env.ANTHROPIC_API_KEY!, model: 'claude-3-5-sonnet' },
+  local: { provider: 'ollama', baseUrl: 'http://localhost:11434', model: 'llama3' },
+} as const;
+
+let current: keyof typeof configs = 'openai';
+let ai = new AIService(configs[current]);
+
+function switchProvider(p: keyof typeof configs) {
+  current = p;
+  ai = new AIService(configs[current]);
+}
+```
+
+---
+
+## Custom Providers
+
+You can provide your own client by implementing `ProviderClient` or by passing a legacy stream provider.
+
+```ts
+import type { ProviderClient } from '@tui-kit-ai/ai';
+
+class MyProvider implements ProviderClient {
+  name = 'custom' as const;
+  async complete({ messages, stream }: { model: string; messages: any[]; stream?: boolean }) {
+    if (!stream) return { text: 'Non‑streamed response' };
+    async function* gen() { yield 'Hello '; yield 'world!'; }
+    return gen();
+  }
+}
+
+const client = new MyProvider();
+const ai = new AIService({ provider: 'custom', model: 'n/a' }, undefined, client);
+```
+
+---
+
+## Error Handling
+
+- Transient failures auto‑retry with exponential backoff.
+- Call `abort()` from `streamCompletion` to cancel in‑flight requests.
+- Enable debug logs with `TUI_AI_DEBUG=1`.
+
